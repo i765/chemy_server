@@ -1,25 +1,28 @@
 class Config {
-  data = $state([]);
-  isReady = $state(false);
-  error = $state(null);
-  
-  async fetchNow() {
-    try {
-      const response = await fetch("http://127.0.0.1:9765/config");
-      if (response.ok) {
-        this.data = await response.json();
-        this.error = null
-      }
-      
-    } catch (err) {
-      this.error = err
-    } finally {
-      if (this.error === null) {
-        this.isReady = true;
-        console.log('Конфигурация загружена.')
-      }
-    }
-  }
+	analog = $state([])
+	discrete = $state([])
+	isReady = $state(false)
+	error = $state(null)
+
+	async fetchNow() {
+		try {
+			const response = await fetch('http://127.0.0.1:9765/config')
+			if (response.ok) {
+				const data = await response.json()
+				this.analog = data.analog
+				this.discrete = data.discrete
+				this.error = null
+			}
+		} catch (err) {
+			this.error = err
+		} finally {
+			if (this.error === null) {
+				this.isReady = true
+				console.log('Конфигурация загружена.')
+			}
+		}
+	}
+
 }
 
-export const config = new Config();
+export const config = new Config()
