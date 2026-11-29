@@ -109,13 +109,13 @@
 
 <style>
   .sidebar {
-    --sidebar-bg: #fafafa;
+    --sidebar-bg: #f8f8f8;
     --sidebar-text: var(--main-text);
-    --chevron-color: #999;
+    --chevron-color: #888888;
 
     --item-hover-text: #222;
     --item-hover-bg: #e5e5e5;
-    --item-active-text: #111;
+    --item-active-text: #222;
     --item-active-bg: #eee;
 
     background-color: var(--sidebar-bg);

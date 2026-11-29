@@ -43,7 +43,7 @@
     align-items: center;
   }
   .name {
-    font-weight: 500;
+    font-weight: 400;
     padding-left: 8px;
   }
   .bar {
@@ -54,6 +54,7 @@
     font-weight: 500;
   }
   .desc {
+    font-weight: 300;
     text-overflow: ellipsis;
     padding-right: 5px;
   }

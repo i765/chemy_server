@@ -26,9 +26,9 @@
 
 <style>
   .progress-bar-container {
-    --main-color: #45e252;
-    --warning-color: #ffc013;
-    --alarm-color: #ff5050;
+    --main-color: #999;
+    --warning-color: #fa0;
+    --alarm-color: #d60000;
     margin: 6px 0;
     position: absolute;
     inset: 0;
