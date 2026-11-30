@@ -117,14 +117,7 @@
 
 <style>
 	.sidebar {
-		--sidebar-bg: #f8f8f8;
-		--sidebar-text: var(--main-text);
-		--chevron-color: #888888;
 
-		--item-hover-text: #222;
-		--item-hover-bg: #e5e5e5;
-		--item-active-text: #222;
-		--item-active-bg: #eee;
 
 		background-color: var(--sidebar-bg);
 		color: var(--sidebar-text);
@@ -168,8 +161,8 @@
 		margin-left: auto;
 		width: 8px;
 		height: 8px;
-		border-right: 2px solid var(--chevron-color);
-		border-bottom: 2px solid var(--chevron-color);
+		border-right: 2px solid var(--sidebar-chevron);
+		border-bottom: 2px solid var(--sidebar-chevron);
 		transform: rotate(-45deg);
 		transition: transform 200ms linear;
 	}
@@ -199,14 +192,14 @@
 	}
 
 	.tree-child:hover {
-		background-color: var(--item-hover-bg);
-		color: var(--item-hover-text);
+		background-color: var(--sidebar-item-hover-bg);
+		color: var(--sidebar-item-hover-text);
 		transition: background-color 250ms ease-out;
 	}
 
 	.tree-child.active {
-		background-color: var(--item-active-bg);
-		color: var(--item-active-text);
+		background-color: var(--sidebar-item-active-bg);
+		color: var(--sidebar-item-active-text);
 		font-weight: 400;
 		transition: background-color 250ms ease-out;
 	}

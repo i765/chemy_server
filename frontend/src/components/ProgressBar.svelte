@@ -24,32 +24,29 @@
 
 <style>
 	.progress-bar-container {
-		--main-color: #999;
-		--warning-color: #fa0;
-		--alarm-color: #d60000;
 		margin: 6px 0;
 		position: absolute;
 		inset: 0;
 		overflow: hidden;
 		border-radius: 3px;
-		border: 1px solid var(--main-color);
+		border: 1px solid var(--bar-normal);
 	}
 
 	.progress-bar-fill {
 		height: 100%;
-		background-color: var(--main-color);
+		background-color: var(--bar-normal);
 	}
 
 	.progress-bar-container.status-1 {
-		border-color: var(--warning-color);
+		border-color: var(--bar-warning);
 	}
 	.progress-bar-fill.status-1 {
-		background-color: var(--warning-color);
+		background-color: var(--bar-warning);
 	}
 	.progress-bar-container.status-2 {
-		border-color: var(--alarm-color);
+		border-color: var(--bar-alarm);
 	}
 	.progress-bar-fill.status-2 {
-		background-color: var(--alarm-color);
+		background-color: var(--bar-alarm);
 	}
 </style>

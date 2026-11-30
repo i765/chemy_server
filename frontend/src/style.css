@@ -1,6 +1,26 @@
 :root {
+	/* MAIN */
 	--main-bg: #fff;
 	--main-text: #222;
+
+	/* SIDEBAR */
+	--sidebar-bg: #f8f8f8;
+	--sidebar-text: var(--main-text);
+	--sidebar-chevron: #888888;
+	--sidebar-item-hover-text: #222;
+	--sidebar-item-hover-bg: #e5e5e5;
+	--sidebar-item-active-text: #222;
+	--sidebar-item-active-bg: #eee;
+
+	/* PROGRESSBAR */
+	--bar-normal: #999;
+	--bar-warning: #fc0;
+	--bar-alarm: #d20;
+
+	/* LOADER */
+	--loader-bg: #fff;
+	--loader-text: #222;
+	--loader-icon: #fc0;
 }
 
 @font-face {
