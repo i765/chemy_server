@@ -15,7 +15,7 @@
 	)
 </script>
 
-<div class="progress-bar-container status-{status}" title="{percentage} %">
+<div class="progress-bar-container status-{status}" title="({item.min} - {item.max} {item.unit})">
 	<div
 		class="progress-bar-fill status-{status}"
 		style="width: {percentage}%"
@@ -24,7 +24,7 @@
 
 <style>
 	.progress-bar-container {
-		margin: 6px 0;
+		margin: 8px 0;
 		position: absolute;
 		inset: 0;
 		overflow: hidden;

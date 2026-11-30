@@ -1,0 +1,51 @@
+<div class="loader">
+	<div class="informer">
+		<div class="warning-icon"></div>
+		<div class="text">Нет подключения</div>
+	</div>
+</div>
+
+<style>
+
+	@keyframes fadeIn {
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+	.loader {
+		display: flex;
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		justify-content: center;
+		align-items: center;
+		background-color: var(--loader-bg);
+		z-index: 999;
+	}
+
+	.informer {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 10px;
+		opacity: 0;
+		transform: translateY(-12px);
+		animation: fadeIn 500ms ease-out 1000ms forwards;
+	}
+	.informer .warning-icon {
+		width: 100px;
+		height: 100px;
+		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 285 300'%3E%3Cpath fill='white' fill-rule='evenodd' d='M117 61 Q130 47 143 47 Q157 47 169 61 L255 222 Q268 244 254 260 Q244 273 229 273 H56 Q41 273 31 260 Q17 244 30 222 Z M133 116 Q128 116 128 122 L133 189 Q133 195 139 195 H148 Q153 195 153 189 L158 122 Q158 116 152 116 Z M143 214 A15 15 0 1 0 143 244 A15 15 0 1 0 143 214 Z'/%3E%3C/svg%3E");
+		mask-repeat: no-repeat;
+		mask-position: center;
+		background-color: var(--loader-icon);
+	}
+	.informer .text {
+		color: var(--loader-text);
+		font-weight: 500;
+		font-size: 16px;
+	}
+</style>

@@ -5,11 +5,10 @@
 </script>
 
 <div class="div-table">
-	{#each config.analog as item}
+	{#each config.calc as item}
 		<AnalogItem
 			{item}
-			value={core.analog[item.id]}
-			status={core.alarms[item.id]}
+			value={0}
 		/>
 	{/each}
 </div>

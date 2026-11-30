@@ -735,5 +735,172 @@
       "yel_l": 12.5,
       "red_l": 5.0
     }
+  ],
+  "calc": [
+    { 
+      "id": 1,
+      "channel": 0,
+      "name": "v6TC101L02",
+      "desc": "Объем в емкости TC101A",
+      "unit": "м³",
+      "max": 6,
+      "min": 0,
+      "factor": 0.00288,
+      "offset": 0.07
+    },
+    { 
+      "id": 2,
+      "channel": 2,
+      "name": "v6TC104L02",
+      "desc": "Объем в емкости TC104A",
+      "unit": "м³",
+      "max": 6,
+      "min": 0,
+      "factor": 0.00203,
+      "offset": 0
+    },
+    { 
+      "id": 3,
+      "channel": 4,
+      "name": "v6TC106L02",
+      "desc": "Объем в емкости TC106A",
+      "unit": "м³",
+      "max": 6,
+      "min": 0,
+      "factor": 0.0038,
+      "offset": 0.37
+    },
+    { 
+      "id": 4,
+      "channel": 7,
+      "name": "v6TL101L02",
+      "desc": "Объем в емкости TL101A",
+      "unit": "м³",
+      "max": 6,
+      "min": 0,
+      "factor": 0.00288,
+      "offset": 0.07
+    },
+    { 
+      "id": 5,
+      "channel": 8,
+      "name": "v6TL102L02",
+      "desc": "Объем в емкости TL102A",
+      "unit": "м³",
+      "max": 6,
+      "min": 0,
+      "factor": 0.00317,
+      "offset": 0.07
+    },
+    { 
+      "id": 6,
+      "channel": 12,
+      "name": "v6TL301L02",
+      "desc": "Объем в емкости TL301A",
+      "unit": "м³",
+      "max": 6,
+      "min": 0,
+      "factor": 0.00288,
+      "offset": 0.07
+    },
+    { 
+      "id": 7,
+      "channel": 17,
+      "name": "v6TL601L02",
+      "desc": "Объем в емкости TL601A",
+      "unit": "м³",
+      "max": 6,
+      "min": 0,
+      "factor": 0.0038,
+      "offset": 0.4
+    },
+    { 
+      "id": 8,
+      "channel": 18,
+      "name": "v6TL602L02",
+      "desc": "Объем в емкости TL602A",
+      "unit": "м³",
+      "max": 6,
+      "min": 0,
+      "factor": 0.0038,
+      "offset": 0.4
+    },
+    { 
+      "id": 9,
+      "channel": 20,
+      "name": "v6TL801L02",
+      "desc": "Объем в емкости TL801A",
+      "unit": "м³",
+      "max": 6,
+      "min": 0,
+      "factor": 0.0038,
+      "offset": 0.4
+    },
+    { 
+      "id": 10,
+      "channel": 21,
+      "name": "v6TL802L02",
+      "desc": "Объем в емкости TL802A",
+      "unit": "м³",
+      "max": 6,
+      "min": 0,
+      "factor": 0.0038,
+      "offset": 0.4
+    },
+    { 
+      "id": 11,
+      "channel": 22,
+      "name": "v6TL901L02",
+      "desc": "Объем в емкости TL901A",
+      "unit": "м³",
+      "max": 2,
+      "min": 0,
+      "factor": 0.00125,
+      "offset": 0.2
+    },
+    { 
+      "id": 12,
+      "channel": 25,
+      "name": "v6TW101L02",
+      "desc": "Объем в емкости TW101A",
+      "unit": "м³",
+      "max": 6,
+      "min": 0,
+      "factor": 0.00288,
+      "offset": 0.07
+    },
+    { 
+      "id": 13,
+      "channel": 26,
+      "name": "v6TW102L02",
+      "desc": "Объем в емкости TW102A",
+      "unit": "м³",
+      "max": 6,
+      "min": 0,
+      "factor": 0.00288,
+      "offset": 0.07
+    },
+    { 
+      "id": 14,
+      "channel": 33,
+      "name": "v6TW701L02",
+      "desc": "Объем в емкости TW701A",
+      "unit": "м³",
+      "max": 6,
+      "min": 0,
+      "factor": 0.0038,
+      "offset": 0.4
+    },
+    { 
+      "id": 15,
+      "channel": 34,
+      "name": "v6TW702L02",
+      "desc": "Объем в емкости TW702A",
+      "unit": "м³",
+      "max": 6,
+      "min": 0,
+      "factor": 0.0038,
+      "offset": 0.4
+    }
   ]
 }

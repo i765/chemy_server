@@ -1,10 +1,8 @@
 <script>
 	import { slide } from 'svelte/transition'
 	import { linear } from 'svelte/easing'
-	
-	let {
-		hashParams = {}
-	} = $props()
+
+	let { hashParams = {} } = $props()
 
 	let items = [
 		{
@@ -12,13 +10,9 @@
 			label: 'Аналоговые',
 			open: false,
 			children: [
-				{ id: 'linear', label: 'Линейные', href: '#section=analog&sub=linear' },
-				{ id: 'calc', label: 'Вычисляемые', href: '#section=analog&sub=calc' },
-				{
-					id: 'deriv',
-					label: 'Производные',
-					href: '#section=analog&sub=deriv',
-				},
+				{ id: 'linear', label: 'Линейные', href: '#section=linear' },
+				{ id: 'calc', label: 'Вычисляемые', href: '#section=calc' },
+				{ id: 'deriv', label: 'Производные', href: '#section=deriv' },
 			],
 		},
 		{
@@ -29,13 +23,13 @@
 				{
 					id: 'alarm',
 					label: 'Аварийные',
-					href: '#section=discrete&sub=alarm',
+					href: '#section=alarm',
 				},
-				{ id: 'g1', label: 'Группа 1', href: '#section=discrete&sub=g1' },
-				{ id: 'g2', label: 'Группа 2', href: '#section=discrete&sub=g2' },
-				{ id: 'g3', label: 'Группа 3', href: '#section=discrete&sub=g3' },
-				{ id: 'g4', label: 'Группа 4', href: '#section=discrete&sub=g4' },
-				{ id: 'g5', label: 'Группа 5', href: '#section=discrete&sub=g5' },
+				{ id: 'g1', label: 'Группа 1', href: '#section=g1' },
+				{ id: 'g2', label: 'Группа 2', href: '#section=g2' },
+				{ id: 'g3', label: 'Группа 3', href: '#section=g3' },
+				{ id: 'g4', label: 'Группа 4', href: '#section=g4' },
+				{ id: 'g5', label: 'Группа 5', href: '#section=g5' },
 			],
 		},
 		{
@@ -43,10 +37,10 @@
 			label: 'Мнемосхемы',
 			open: false,
 			children: [
-				{ id: 'salt', label: 'Солевые', href: '#salt' },
-				{ id: 'wbp', label: 'Переработка вод ЦБС', href: '#wbp' },
-				{ id: 'gas', label: 'Узел газоочистки', href: '#gas' },
-				{ id: 'laundry', label: 'Спецпрачечная', href: '#laundry' },
+				{ id: 'salt', label: 'Солевые', href: '#section=salt' },
+				{ id: 'wbp', label: 'Переработка вод ЦБС', href: '#section=wbp' },
+				{ id: 'gas', label: 'Узел газоочистки', href: '#section=gas' },
+				{ id: 'laundry', label: 'Спецпрачечная', href: '#section=laundry' },
 			],
 		},
 	]
@@ -66,7 +60,6 @@
 		openStates = { ...openStates, [id]: !openStates[id] }
 		localStorage.setItem('openStates', JSON.stringify(openStates))
 	}
-
 </script>
 
 <aside class="sidebar">
@@ -97,7 +90,7 @@
 									<a
 										href={child.href ?? '#'}
 										class="tree-child"
-										class:active={hashParams.sub === child.id}
+										class:active={hashParams.section === child.id}
 									>
 										{child.label}
 									</a>
@@ -114,11 +107,11 @@
 <style>
 	.sidebar {
 		background-color: var(--sidebar-bg);
-		margin: 12px;
+		margin: 12px 12px 12px 12px;
 		padding: 12px 6px;
 		display: flex;
 		flex-direction: column;
-		border-radius: 15px;
+		border-radius: 14px;
 	}
 
 	.sidebar-tree {
