@@ -1,7 +1,7 @@
 <script>
 	import SideBar from './components/SideBar.svelte'
-	import AnalogSensors from './components/AnalogSensors.svelte'
-	import DiscreteSensors from './components/DiscreteSensors.svelte'
+	import AnalogSensors from './components/analog/Linear.svelte'
+	import DiscreteSensors from './components/discrete/Discrete.svelte'
 	import { core } from './core.svelte'
 	import { onMount } from 'svelte'
 
