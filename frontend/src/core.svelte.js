@@ -6,7 +6,7 @@ export const ALARM_LEVEL = {
 	ALARM: 2, // Тревога
 }
 
-class Sensors {
+class Core {
 
 	frame = $state([]) // не обработанные данные с УСО (аналоговые и дискретные)
 	analog = $state([]) // Преобразованные аналоговые данные
@@ -129,4 +129,4 @@ function checkStatus(
 	return ALARM_LEVEL.NORMAL
 }
 
-export const sensors = new Sensors()
+export const core = new Core()

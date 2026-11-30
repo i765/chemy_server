@@ -1,5 +1,7 @@
 class Config {
 	analog = $state([])
+	calc = $state([])
+	deriv = $state([])
 	discrete = $state([])
 	isReady = $state(false)
 	error = $state(null)
@@ -10,6 +12,8 @@ class Config {
 			if (response.ok) {
 				const data = await response.json()
 				this.analog = data.analog
+				this.calc = data.calc
+				this.deriv = data.deriv
 				this.discrete = data.discrete
 				this.error = null
 			}

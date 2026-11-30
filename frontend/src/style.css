@@ -1,6 +1,6 @@
 :root {
 	/* MAIN */
-	--main-bg: #fff;
+	--main-bg: #ffffff;
 	--main-text: #222;
 
 	/* SIDEBAR */
@@ -8,14 +8,18 @@
 	--sidebar-text: var(--main-text);
 	--sidebar-chevron: #888888;
 	--sidebar-item-hover-text: #222;
-	--sidebar-item-hover-bg: #e5e5e5;
+	--sidebar-item-hover-bg: #ddd;
 	--sidebar-item-active-text: #222;
 	--sidebar-item-active-bg: #eee;
 
 	/* PROGRESSBAR */
-	--bar-normal: #999;
+	--bar-normal: #aaa;
 	--bar-warning: #fc0;
 	--bar-alarm: #d20;
+
+	/* ANALOG ITEM */
+	--analog-item-hover-bg: #eee;
+	--analog-item-selected-bg: #ddd;
 
 	/* LOADER */
 	--loader-bg: #fff;

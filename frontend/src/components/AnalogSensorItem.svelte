@@ -30,17 +30,16 @@
 		user-select: none;
 	}
 	.grid-row:not(.selected):hover {
-		background-color: #f5f5f5;
+		background-color: var(--analog-item-hover-bg);
 	}
 	.selected {
-		background-color: #eee;
+		background-color: var(--analog-item-selected-bg);
 	}
 	.div-cell {
 		height: 25px;
 		white-space: nowrap;
-		overflow-x: hidden;
-		display: flex;
-		align-items: center;
+		overflow: hidden;
+		padding: 1px 0;
 	}
 	.name {
 		font-weight: 400;
@@ -50,12 +49,12 @@
 		position: relative;
 	}
 	.value {
-		padding-left: 10px;
+		padding-left: 16px;
 		font-weight: 500;
 	}
 	.desc {
 		font-weight: 300;
 		text-overflow: ellipsis;
-		padding-right: 5px;
+		padding-right: 8px;
 	}
 </style>

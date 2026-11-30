@@ -2,9 +2,7 @@
 	import SideBar from './components/SideBar.svelte'
 	import AnalogSensors from './components/AnalogSensors.svelte'
 	import DiscreteSensors from './components/DiscreteSensors.svelte'
-	import { config } from './config.svelte'
-	import { sensors } from './sensors.svelte'
-	import { on } from 'svelte/events'
+	import { core } from './core.svelte'
 	import { onMount } from 'svelte'
 
 	let hashParams = $state('')
@@ -18,7 +16,7 @@
 	}
 
 	onMount(() => {
-    sensors.startPolling()
+		core.startPolling()
 		parseHash()
 	})
 </script>
@@ -26,14 +24,16 @@
 <svelte:window onhashchange={parseHash} />
 
 <div class="spa-layout">
-	<SideBar />
+	<SideBar {hashParams} />
 
 	<div class="main-content">
-		{#if sensors.isReady}
+		{#if core.isReady}
 			{#if hashParams.section === 'analog'}
-				<AnalogSensors {config} />
+				<AnalogSensors />
 			{:else if hashParams.section === 'discrete'}
 				<DiscreteSensors />
+			{:else}
+				<AnalogSensors />
 			{/if}
 		{:else}
 			<div class="loader">

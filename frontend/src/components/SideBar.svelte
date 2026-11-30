@@ -1,6 +1,10 @@
 <script>
 	import { slide } from 'svelte/transition'
 	import { linear } from 'svelte/easing'
+	
+	let {
+		hashParams = {}
+	} = $props()
 
 	let items = [
 		{
@@ -35,7 +39,7 @@
 			],
 		},
 		{
-			id: 'moemos',
+			id: 'mnemos',
 			label: 'Мнемосхемы',
 			open: false,
 			children: [
@@ -47,11 +51,9 @@
 		},
 	]
 
-	let activeId = $state(null) // Активный пункт
 	let openStates = $state({}) // Состояние открытых разделов
 
 	$effect(() => {
-		activeId = localStorage.getItem('active') ?? 'linear'
 		openStates = JSON.parse(localStorage.getItem('openStates')) ?? {}
 	})
 
@@ -65,11 +67,6 @@
 		localStorage.setItem('openStates', JSON.stringify(openStates))
 	}
 
-	// Сделать пункт активным
-	function activate(id) {
-		activeId = id
-		localStorage.setItem('active', id)
-	}
 </script>
 
 <aside class="sidebar">
@@ -100,8 +97,7 @@
 									<a
 										href={child.href ?? '#'}
 										class="tree-child"
-										class:active={activeId === child.id}
-										onclick={() => activate(child.id)}
+										class:active={hashParams.sub === child.id}
 									>
 										{child.label}
 									</a>
@@ -117,15 +113,12 @@
 
 <style>
 	.sidebar {
-
-
 		background-color: var(--sidebar-bg);
-		color: var(--sidebar-text);
 		margin: 12px;
 		padding: 12px 6px;
 		display: flex;
 		flex-direction: column;
-		border-radius: 20px;
+		border-radius: 15px;
 	}
 
 	.sidebar-tree {
@@ -145,6 +138,7 @@
 		border: none;
 		text-align: left;
 		cursor: pointer;
+		color: var(--sidebar-text);
 		font-family: inherit;
 		font-weight: 500;
 		transition:
@@ -161,8 +155,8 @@
 		margin-left: auto;
 		width: 8px;
 		height: 8px;
-		border-right: 2px solid var(--sidebar-chevron);
-		border-bottom: 2px solid var(--sidebar-chevron);
+		border-right: 1px solid var(--sidebar-chevron);
+		border-bottom: 1px solid var(--sidebar-chevron);
 		transform: rotate(-45deg);
 		transition: transform 200ms linear;
 	}
