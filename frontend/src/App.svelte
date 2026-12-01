@@ -1,7 +1,8 @@
 <script>
 	import SideBar from './components/SideBar.svelte'
-	import Linear from './components/analog/Linear.svelte'
-	import Calc from './components/analog/Calc.svelte'
+	import Linear from './components/analog/linear/Linear.svelte'
+	import Calc from './components/analog/calc/Calc.svelte'
+	import Deriv from './components/analog/deriv/Deriv.svelte'
 	import DiscreteSensors from './components/discrete/Discrete.svelte'
 	import { core } from './core.svelte'
 	import { onMount } from 'svelte'
@@ -34,6 +35,8 @@
 				<Linear />
 			{:else if hashParams.section === 'calc'}
 				<Calc />
+			{:else if hashParams.section === 'deriv'}
+				<Deriv />
 			{:else if hashParams.section === 'discrete'}
 				<DiscreteSensors />
 			{:else}
@@ -56,6 +59,5 @@
 	.main-content {
 		padding: 20px 0;
 		overflow-y: auto;
-		scrollbar-width: thin;
 	}
 </style>

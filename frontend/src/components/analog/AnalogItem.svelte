@@ -26,7 +26,7 @@
 		grid-template-columns: subgrid; /* Наследуем размеры колонок от .grid-table */
 		border-radius: 6px;
 		cursor: pointer;
-		margin-bottom: 3px;
+		margin-bottom: 1px;
 		user-select: none;
 		height: 30px;
 		white-space: nowrap;

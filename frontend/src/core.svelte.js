@@ -7,10 +7,13 @@ export const ALARM_LEVEL = {
 }
 
 class Core {
-
 	frame = $state([]) // не обработанные данные с УСО (аналоговые и дискретные)
-	analog = $state([]) // Преобразованные аналоговые данные
-	alarms = $state([]) // Сигналы превышений
+	linear = $state([]) // Линейные
+	linearAlarms = $state([]) // Сигналы превышений (Линейные)
+	calc = $state([]) // Вычисляемые
+	calcAlarms = $state([]) // Сигналы превышений (Вычисляемые)
+	deriv = $state([]) // Вычисляемые
+	derivAlarms = $state([]) // Сигналы превышений (Вычисляемые)
 	isReady = $state(false) // Данные готовы
 	error = $state(null)
 
@@ -27,7 +30,7 @@ class Core {
 		} finally {
 			if (this.error == null) {
 				if (config.isReady) {
-					this.processAnalog() // Если конфигурация готова, отправляем данные на обработку
+					this.processLinear() // Если конфигурация готова, отправляем данные на обработку
 					this.isReady = true
 				} else {
 					config.fetchNow() // Если нет, делаем запрос конфигурации
@@ -47,29 +50,45 @@ class Core {
 	}
 
 	// обработка аналога
-	processAnalog() {
-		for (let i = 0; i < config.analog.length; i++) {
-			const address = config.analog[i].address + 1 // Смещение индексов каналов
+	processLinear() {
+		for (let i = 0; i < config.linear.length; i++) {
+			const address = config.linear[i].address + 1 // Смещение индексов каналов
 			const value = linearConvertAC(
 				this.frame.analogValues[address], // Адресация
-				config.analog[i].min,
-				config.analog[i].max,
-				config.analog[i].factor,
-				config.analog[i].offset,
+				config.linear[i].min,
+				config.linear[i].max,
+				config.linear[i].factor,
+				config.linear[i].offset,
 			)
-			this.alarms[i] = checkStatus(
+			this.linearAlarms[i] = alarmsChecker(
 				value,
-				config.analog[i].red_h,
-				config.analog[i].yel_h,
-				config.analog[i].yel_l,
-				config.analog[i].red_l,
+				config.linear[i].red_h ?? null,
+				config.linear[i].yel_h ?? null,
+				config.linear[i].yel_l ?? null,
+				config.linear[i].red_l ?? null,
 			)
-			this.analog[i] = value
+			this.linear[i] = value
+		}
+		this.processCalc() // Считаем вычисляемые
+	}
+	processCalc() { 
+		for (let i = 0; i < config.calc.length; i++) {
+			const address = config.calc[i].linear
+			const factor = config.calc[i].factor
+			const offset = config.calc[i].offset
+			const value = (this.linear[address] * factor) + offset
+			const round = roundFromRange(config.calc[i].min * factor, config.calc[i].max * factor)
+			this.calc[i] = roundWithPrecision(value, round)
+			this.calcAlarms[i] = alarmsChecker(
+				value,
+				config.calc[i].red_h ?? null,
+				config.calc[i].yel_h ?? null,
+				config.calc[i].yel_l ?? null,
+				config.calc[i].red_l ?? null,
+			)
 		}
 	}
 }
-
-
 
 // преобразование сигнала АЦП в диапазон шкалы измеряемого канала
 function linearConvertAC(value = 0, min = 0, max = 1, factor = 1, offset = 0) {
@@ -102,7 +121,7 @@ function roundWithPrecision(num, precision) {
 	return Math.round(num * multiplier) / multiplier
 }
 
-function checkStatus(
+function alarmsChecker(
 	value = 0,
 	red_h = null,
 	yel_h = null,

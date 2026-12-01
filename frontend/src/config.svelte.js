@@ -1,5 +1,5 @@
 class Config {
-	analog = $state([])
+	linear = $state([])
 	calc = $state([])
 	deriv = $state([])
 	discrete = $state([])
@@ -11,7 +11,7 @@ class Config {
 			const response = await fetch('http://127.0.0.1:9765/config')
 			if (response.ok) {
 				const data = await response.json()
-				this.analog = data.analog
+				this.linear = data.linear
 				this.calc = data.calc
 				this.deriv = data.deriv
 				this.discrete = data.discrete
