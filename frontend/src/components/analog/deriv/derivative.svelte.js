@@ -1,55 +1,69 @@
 export class SensorDerivative {
-		value = $state(null) // Текущее сырое значение
-		derivative = $state(0) // Итоговая сглаженная производная (ед./сек)
+    /** Текущее сырое значение датчика (может быть ≠ 0 при старте) */
+    value = $state(null)
+    /** Скорость изменения в единицах/сек */
+    derivative = $state(0)
+    /** Признак, что накопилось достаточно данных для производной */
+    ready = $state(false)
 
-		#prevFiltered = null
-		#prevTime = null
-		#alpha // Коэффициент сглаживания (0..1)
+    #prevValue = null
+    #prevTime = null
+    #alpha
+    /** Минимальный интервал, сек — отсечка дребезга/дублей */
+    #minDt
 
-		/**
-		 * @param {number} smoothing - от 0.1 (сильное сглаживание) до 1.0 (без фильтрации)
-		 */
-		constructor(smoothing = 0.3) {
-			this.#alpha = smoothing
-		}
+    /**
+     * @param {object} [opts]
+     * @param {number} [opts.smoothing=1] - 1 = без сглаживания выхода, <1 = EMA на производную
+     * @param {number} [opts.minDt=0.5] - сек, игнорировать замеры чаще этого
+     */
+    constructor({ smoothing = 1, minDt = 0.5 } = {}) {
+        this.#alpha = Math.min(1, Math.max(0.001, smoothing))
+        this.#minDt = minDt
+    }
 
-		/**
-		 * Вызывать при каждом новом значении с датчика
-		 * @param {number} newValue - показание датчика
-		 * @param {number} [timestamp=Date.now()] - метка времени в мс (опционально)
-		 */
-		update(newValue, timestamp = Date.now()) {
-			this.value = newValue
+    /**
+     * @param {number} newValue - показание датчика (любое, не обязательно от 0)
+     * @param {number} [timestamp=performance.now()] - метка времени в мс
+     */
+    update(newValue, timestamp = performance.now()) {
+        this.value = newValue
 
-			// Первый замер: инициализируем базовую точку
-			if (this.#prevTime === null) {
-				this.#prevFiltered = newValue
-				this.#prevTime = timestamp
-				this.derivative = 0
-				return this.derivative
-			}
+        // Первый замер: запоминаем как базовую точку, производная ещё не определена
+        if (this.#prevTime === null) {
+            this.#prevValue = newValue
+            this.#prevTime = timestamp
+            this.derivative = 0
+            this.ready = false
+            return this.derivative
+        }
 
-			const dt = (timestamp - this.#prevTime) / 1000 // Переводим мс в секунды
-			if (dt <= 0) return this.derivative
+        const dt = (timestamp - this.#prevTime) / 1000 // мс → сек
+        if (dt < this.#minDt) return this.derivative // слишком частый/дубль — пропускаем
 
-			// 1. Сглаживаем входной сигнал (EMA), чтобы убрать шум датчика
-			const filtered =
-				this.#alpha * newValue + (1 - this.#alpha) * this.#prevFiltered
+        // Сырая производная — при 1 Гц EMA на входе не нужна
+        const rawDeriv = (newValue - this.#prevValue) / dt
 
-			// 2. Вычисляем производную (скорость изменения в секунду)
-			this.derivative = (filtered - this.#prevFiltered) / dt
+        // Опциональное сглаживание выхода (по умолчанию alpha=1 → без изменений)
+        if (this.#alpha < 1) {
+            this.derivative =
+                this.#alpha * rawDeriv + (1 - this.#alpha) * this.derivative
+        } else {
+            this.derivative = rawDeriv
+        }
 
-			// Сохраняем состояние для следующего шага
-			this.#prevFiltered = filtered
-			this.#prevTime = timestamp
+        this.#prevValue = newValue
+        this.#prevTime = timestamp
+        this.ready = true
 
-			return this.derivative
-		}
+        return this.derivative
+    }
 
-		reset() {
-			this.value = null
-			this.derivative = 0
-			this.#prevFiltered = null
-			this.#prevTime = null
-		}
-	}
+    reset() {
+        this.value = null
+        this.derivative = 0
+        this.ready = false
+        this.#prevValue = null
+        this.#prevTime = null
+    }
+}

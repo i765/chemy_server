@@ -6,11 +6,10 @@
 </script>
 
 <div class="div-table">
-	{#each config.deriv as item}
+	{#each config.linear as item}
 		<DerivItem
-			item={config.linear[item.linear]}
-			value={core.linear[item.linear]}
-			status={null}
+			item={config.linear[item.id]}
+			value={core.linear[item.id]}
 		/>
 	{/each}
 </div>

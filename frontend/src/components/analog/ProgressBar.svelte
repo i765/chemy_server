@@ -11,11 +11,16 @@
 	let max = $derived(item.max)
 
 	let percentage = $derived(
-		max - min === 0 ? 0 : ((value - min) / (max - min)) * 100,
+		max - min === 0
+			? 0 // Защита от деления на 0
+			: Math.min(100, Math.max(0, ((value - min) / (max - min)) * 100)),
 	)
 </script>
 
-<div class="progress-bar-container status-{status}" title="({item.min} - {item.max} {item.unit})">
+<div
+	class="progress-bar-container status-{status}"
+	title="({item.min} - {item.max} {item.unit})"
+>
 	<div
 		class="progress-bar-fill status-{status}"
 		style="width: {percentage}%"

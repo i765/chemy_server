@@ -1,17 +1,33 @@
 <script>
 	let { value = 0 } = $props()
 
-	const min = -12
-	const max = 12
+	const min = -50
+	const max = 50
 
-	let percentage = $derived(
-		max - min === 0 ? 0 : ((value - min) / (max - min)) * 100,
+	let percentageLeft = $derived(
+		Math.max(0, Math.min(100, ((0 - value) / (0 - min)) * 50)),
 	)
+
+	let percentageRight = $derived(Math.max(0, Math.min(100, (value / max) * 50)))
+
+	let isExtreme = $derived(value <= min || value >= max)
 </script>
 
 <div class="progress-bar-container">
-	<div class="center-marker"></div>
-	<div class="progress-bar-fill" style="width: {percentage}%"></div>
+	<div class="center-marker"
+	class:extreme={isExtreme}></div>
+
+	<div
+		class="progress-bar-fill-left"
+		class:extreme={isExtreme}
+		style="width: {percentageLeft / 2}%"
+	></div>
+
+	<div
+		class="progress-bar-fill-right"
+		class:extreme={isExtreme}
+		style="width: {percentageRight / 2}%"
+	></div>
 </div>
 
 <style>
@@ -21,10 +37,10 @@
 		top: 0;
 		bottom: 0;
 		width: 2px;
-		background-color: #000000;
-		transform: translateX(-50%);
+		background-color: var(--bar-normal);
 		z-index: 2;
 	}
+
 	.progress-bar-container {
 		margin: 8px 0;
 		position: absolute;
@@ -34,8 +50,22 @@
 		border: 1px solid var(--bar-normal);
 	}
 
-	.progress-bar-fill {
+	.progress-bar-fill-right,
+	.progress-bar-fill-left {
+		position: absolute;
 		height: 100%;
 		background-color: var(--bar-normal);
+	}
+
+	.progress-bar-fill-right {
+		left: 50%;
+	}
+
+	.progress-bar-fill-left {
+		right: 50%;
+	}
+
+	.extreme {
+		background-color: var(--bar-alarm)
 	}
 </style>

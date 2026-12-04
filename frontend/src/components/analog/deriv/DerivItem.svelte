@@ -3,9 +3,9 @@
 	import { SensorDerivative } from './derivative.svelte';
 	
 
-	let { item = {}, value = 0, status = 0 } = $props()
+	let { item = {}, value = 0} = $props()
 
-	const sensor = new SensorDerivative(0.8);
+	const sensor = new SensorDerivative(0.3);
 
 	$effect(() => {
     if (value !== undefined) {
@@ -14,6 +14,7 @@
   });
 
 	let selected = $state(false)
+
 </script>
 
 <div class="grid-row" class:selected onclick={() => (selected = !selected)}>
@@ -24,8 +25,7 @@
 		{item.unit}/с
 	</div>
 	<div class="div-cell desc">
-			{item.desc} ({item.min} - {item.max}
-			{item.unit})
+			{item.desc}
 	</div>
 </div>
 
